@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://liguori-softworks.github.io/Nexus-HAT/">
+  <a href="https://liguori-softworks.github.io/Nexus-Edison-H.A.T./">
     <img src="nexus-hat-banner.png" alt="Yu-Gi-Oh! Nexus HAT Duel" width="100%">
   </a>
 </p>
@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/liguori-softworks/Nexus-HAT/releases/latest"><b>Scarica per Android</b></a>
+  <a href="https://github.com/liguori-softworks/Nexus-Edison-H.A.T./releases/latest"><b>Scarica per Android</b></a>
   &nbsp;·&nbsp;
-  <a href="https://liguori-softworks.github.io/Nexus-HAT/"><b>Gioca da iPhone</b></a>
+  <a href="https://liguori-softworks.github.io/Nexus-Edison-H.A.T./"><b>Gioca da iPhone</b></a>
 </p>
 
 - **600 carte** del formato H.A.T., con testi in italiano
