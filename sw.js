@@ -1,24 +1,41 @@
 // Nexus H.A.T. da browser: conserva il gioco e le immagini già viste, così si apre subito e funziona anche offline.
-// Gli aggiornamenti si scaricano in sottofondo e valgono dall'apertura successiva.
+// Gli aggiornamenti si scaricano in sottofondo, solo se il file è cambiato, e valgono dall'apertura successiva.
 const GIOCO = 'nexus-hat-gioco', CARTE = 'nexus-hat-carte';
-const FILE = ['./', 'ritagli.js', 'manifest.webmanifest', 'icon.png'];
+const CASA = self.registration.scope, ALTRI = ['ritagli.js', 'manifest.webmanifest', 'icon.png'];
+const firma = (r) => (r?.headers.get('etag') || '').replace(/^W\//, '');
+async function scarica(c, url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  // una risposta arrivata da un reindirizzamento non può aprire una pagina: si conserva una copia semplice
+  await c.put(url, r.redirected ? new Response(await r.blob(), { headers: r.headers }) : r);
+}
+async function aggiorna(c, url, vecchia) {
+  const h = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+  if (h.ok && firma(h) && firma(h) !== firma(vecchia)) await scarica(c, url);
+}
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(GIOCO).then((c) => Promise.allSettled(FILE.map((f) => c.add(new Request(f, { cache: 'no-cache' }))))));
+  // se il gioco non si riesce a conservare, questo aiutante non si installa e la pagina continua a funzionare da internet
+  e.waitUntil(caches.open(GIOCO).then(async (c) => {
+    const v = await c.match(CASA);
+    if (v) await aggiorna(c, CASA, v).catch(() => {}); else await scarica(c, CASA);
+    await Promise.allSettled(ALTRI.map((f) => scarica(c, new URL(f, CASA).href)));
+  }));
 });
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== 'GET') return;
-  const casa = u.origin === self.location.origin && u.href.startsWith(self.registration.scope);
-  if (casa && (q.mode === 'navigate' || !u.pathname.includes('/carte/'))) {
-    const chiave = q.mode === 'navigate' ? self.registration.scope : u.origin + u.pathname;
+  const casa = u.href.startsWith(CASA);
+  if (casa && u.pathname.endsWith('/sw.js')) return;
+  if (casa && !u.pathname.includes('/carte/')) {
+    const url = q.mode === 'navigate' ? CASA : u.origin + u.pathname;
     e.respondWith(caches.open(GIOCO).then(async (c) => {
-      const pronta = await c.match(chiave);
-      const nuova = fetch(chiave, { cache: 'no-cache' }).then(async (r) => { if (r.ok) await c.put(chiave, r.clone()); return r; });
-      if (pronta) { e.waitUntil(nuova.catch(() => {})); return pronta; }
-      return nuova;
-    }));
+      const pronta = await c.match(url);
+      if (!pronta) return fetch(q);
+      e.waitUntil(aggiorna(c, url, pronta).catch(() => {}));
+      return pronta;
+    }).catch(() => fetch(q)));
   } else if (casa || /(^|\.)(ygoprodeck\.com|wsrv\.nl)$/.test(u.hostname)) {
     e.respondWith(caches.open(CARTE).then(async (c) => {
       const pronta = await c.match(q);
