@@ -1,0 +1,12 @@
+{
+  "appId": "it.liguorisoftworks.nexushat",
+  "appName": "Nexus HAT",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F4F5F8",
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
