@@ -1,5 +1,29 @@
 <p align="center">
-  <img src="nesux-hat-banner.png" alt="Yu-Gi-Oh! Nexus · Formato Edison" width="100%">
+  <a href="https://liguori-softworks.github.io/Nexus-HAT/">
+    <img src="nexus-hat-banner.png" alt="Yu-Gi-Oh! Nexus HAT Duel" width="100%">
+  </a>
 </p>
-# Nexus-Edison-H.A.T.
-Gioco di carte Yu-Gi-Oh! fan made per Android e iPhone nel formato H.A.T. 2014: 600 carte, pacchetti, editor dei mazzi, 15 sfidanti Arcade e duelli online. Creato da Liguori Softworks.
+
+<h1 align="center">Nexus · Formato H.A.T.</h1>
+
+<p align="center">
+  Il gioco di carte fan made nel formato H.A.T. 2014, per Android e iPhone.
+</p>
+
+<p align="center">
+  <a href="https://github.com/liguori-softworks/Nexus-HAT/releases/latest"><b>Scarica per Android</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://liguori-softworks.github.io/Nexus-HAT/"><b>Gioca da iPhone</b></a>
+</p>
+
+- **600 carte** del formato H.A.T., con testi in italiano
+- **15 sfidanti Arcade**, fino al Master H.A.T.
+- **Pacchetti, collezione ed editor** per creare fino a 3 mazzi
+- **Duello Online** contro i tuoi amici
+
+**Su iPhone:** apri il gioco con Safari, tocca **Condividi › Aggiungi alla schermata Home** e gioca sempre dall'icona.
+
+---
+
+Progetto fan made creato da **Liguori Softworks**, non affiliato a Konami.
+Yu-Gi-Oh! © 1996 Kazuki Takahashi · © 2020 Studio Dice / SHUEISHA, TV TOKYO, KONAMI.
