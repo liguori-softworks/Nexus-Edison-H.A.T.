@@ -1,0 +1,43 @@
+name: Crea APK
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 4 * * 1,4"
+  push:
+    branches: [main]
+    paths: ["index.html", "package.json", ".github/workflows/apk.yml"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FIRMA_PASSWORD: ${{ secrets.FIRMA_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: artwork-hd
+          key: artwork-hd-${{ github.run_id }}
+          restore-keys: artwork-hd-
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'schedule'
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        if: github.event_name != 'schedule'
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: bash crea-apk.sh artwork
+        id: art
+        if: github.event_name != 'schedule'
+      - uses: actions/cache/save@v4
+        if: steps.art.outputs.nuovi == 'si'
+        with:
+          path: artwork-hd
+          key: artwork-hd-${{ github.run_id }}
+      - run: bash crea-apk.sh apk
+        if: github.event_name != 'schedule'
