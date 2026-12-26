@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/liguori-softworks/Nexus-HAT/releases/latest"><b>Scarica per Android</b></a>
   &nbsp;·&nbsp;
-  <a href="https://liguori-softworks.github.io/Nexus-HAT/"><b>Gioca da iPhone</b></a>
+  <a href="https://liguori-softworks.github.io/Nexus-H.A.T./"><b>Gioca da iPhone</b></a>
 </p>
 
 - **600 carte** del formato H.A.T., con testi in italiano
