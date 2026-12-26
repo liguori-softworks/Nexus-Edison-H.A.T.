@@ -1,7 +1,7 @@
 {
   "name": "nexus-hat-apk",
   "private": true,
-  "version": "1.0.1-hotfix2",
+  "version": "1.0.2",
   "description": "Nexus · Formato H.A.T. — involucro Capacitor per l'APK Android (progetto personale)",
   "scripts": {
     "android:add": "npx cap add android",

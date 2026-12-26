@@ -1,3 +1,4 @@
+// Versione 1.0.2: quando questa riga cambia, il browser riscarica subito anche ritagli.js
 // Nexus H.A.T. da browser: conserva il gioco e le immagini già viste, così si apre subito e funziona anche offline.
 // Gli aggiornamenti si scaricano in sottofondo, solo se il file è cambiato, e valgono dall'apertura successiva.
 const GIOCO = 'nexus-hat-gioco', CARTE = 'nexus-hat-carte';
